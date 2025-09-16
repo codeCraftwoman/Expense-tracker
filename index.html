@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrackMoney - Smart Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="top-bar">
+      <div class="logo">TrackMoney</div>
+      <div class="profile">
+        <img src="\image\pic.jpg" alt="Profile" class="profile-img">
+        <span class="profile-name">Khushboo</span>
+      </div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-left">
+        <h1><span class="accent">Track</span> every penny, <span class="accent">grow</span> every rupee!</h1>
+        <p class="sub">
+          Smart Expense Tracker — manage daily & monthly budgets, visualize spending and save more.
+        </p>
+        <button id="scrollBtn" class="btn primary">Scroll Down </button>
+        <p class="quote">"Small savings daily make a big safety net tomorrow"</p>
+      </div>
+      <div class="hero-right">
+        <img src="\image\pic.jpg" alt="Budget Illustration" class="hero-img">
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Set Your Budget -->
+    <section id="budgetSection" class="section">
+      <h2>Set Your Budget</h2>
+      <div class="budget-cards">
+        <div class="budget-card">
+          <h3>Daily Budget</h3>
+          <input type="number" id="dailyBudget" placeholder="Enter Daily Limit">
+          <button class="btn small primary" onclick="setBudget('daily')">Set Daily</button>
+          <div class="progress-bar">
+            <div id="dailyProgress" class="progress"></div>
+          </div>
+          <p id="dailyStatus">Today's spend: ₹0 / 0</p>
+        </div>
+
+        <div class="budget-card">
+          <h3>Monthly Budget</h3>
+          <input type="number" id="monthlyBudget" placeholder="Enter Monthly Limit">
+          <button class="btn small primary" onclick="setBudget('monthly')">Set Monthly</button>
+          <div class="progress-bar">
+            <div id="monthlyProgress" class="progress"></div>
+          </div>
+          <p id="monthlyStatus">This month's spend: ₹0 / 0</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Add Expense -->
+    <section class="section">
+      <h2>Add Expense</h2>
+      <form id="expenseForm" class="expense-form">
+        <input type="text" id="expName" placeholder="Expense Name" required>
+        <input type="number" id="expAmount" placeholder="Amount" required>
+        <select id="expCategory" required>
+          <option value="">Select Category</option>
+          <option>Food</option>
+          <option>Travel</option>
+          <option>Bills</option>
+          <option>Shopping</option>
+          <option>Other</option>
+        </select>
+        <input type="date" id="expDate" required>
+        <button type="submit" class="btn small primary">Save Expense</button>
+      </form>
+    </section>
+
+    <!-- Dashboard -->
+    <section class="section">
+      <h2>Dashboard</h2>
+      <div class="dashboard-cards">
+        <div class="dash-card">
+          <h4>Today's Spending</h4>
+          <p id="todaySpend">₹0</p>
+        </div>
+        <div class="dash-card">
+          <h4>Monthly Spending</h4>
+          <p id="monthSpend">₹0</p>
+        </div>
+        <div class="dash-card">
+          <h4>Remaining Budget</h4>
+          <p id="remainingBudget">₹0</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Analytics -->
+    <section class="section">
+      <h2>Analytics</h2>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('daily')">Daily</button>
+        <button class="tab-btn" onclick="switchTab('monthly')">Monthly</button>
+      </div>
+      <div class="chart-container">
+        <canvas id="dailyChart"></canvas>
+        <canvas id="monthlyChart" class="hidden"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">© 2025 TrackMoney | Built for Khushboo</footer>
+  <script src="script.js"></script>
+</body>
+</html>
